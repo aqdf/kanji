@@ -1,0 +1,1160 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4f1">
+  <meta name="description"
+    content="KANJI is a new expression of the everyday tee. Considered in form, monochrome by nature, and made in Kinniyans.">
+  <title>KANJI — A new uniform for the everyday</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f5f4f1;
+      --ink: #151515;
+      --muted: #77756f;
+      --line: #d9d7d1;
+      --white: #fff;
+      --serif: Georgia, 'Times New Roman', serif;
+      --sans: 'DM Sans', Arial, sans-serif;
+      --wide: 1440px
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 88px
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    button {
+      font: inherit;
+      color: inherit
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover
+    }
+
+    ::selection {
+      background: #171717;
+      color: white
+    }
+
+    .wrap {
+      width: min(var(--wide), 100% - 112px);
+      margin-inline: auto
+    }
+
+    .eyebrow {
+      font-size: 10px;
+      letter-spacing: .21em;
+      text-transform: uppercase;
+      font-weight: 600
+    }
+
+    .serif {
+      font-family: var(--serif);
+      font-weight: 400;
+      letter-spacing: -.055em
+    }
+
+    .topline {
+      height: 34px;
+      background: #191919;
+      color: #f8f8f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      letter-spacing: .2em;
+      text-transform: uppercase
+    }
+
+    .nav {
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+      z-index: 5;
+      background: var(--paper)
+    }
+
+    .brand {
+      font-family: var(--serif);
+      font-size: 31px;
+      letter-spacing: .13em;
+      line-height: 1
+    }
+
+    .navlinks {
+      display: flex;
+      gap: 35px;
+      align-items: center
+    }
+
+    .navlinks a,
+    .nav-side {
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase
+    }
+
+    .navlinks a {
+      transition: opacity .25s
+    }
+
+    .navlinks a:hover {
+      opacity: .52
+    }
+
+    .nav-side {
+      display: flex;
+      gap: 20px;
+      align-items: center
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 0;
+      padding: 8px
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1.08fr;
+      min-height: 635px;
+      padding-top: 30px;
+      padding-bottom: 55px;
+      gap: 6.5%
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 44px 0 44px 5.5%
+    }
+
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(66px, 8vw, 120px);
+      font-weight: 400;
+      line-height: .84;
+      letter-spacing: -.07em;
+      margin: 27px 0 28px
+    }
+
+    .hero h1 em {
+      font-weight: 400
+    }
+
+    .hero-desc {
+      max-width: 355px;
+      color: #5f5d58;
+      font-size: 13px;
+      line-height: 1.85
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      margin-top: 32px
+    }
+
+    .btn {
+      min-height: 49px;
+      padding: 0 24px;
+      background: #171717;
+      color: #fff;
+      border: 1px solid #171717;
+      font-size: 9px;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      transition: background .25s, color .25s, transform .25s
+    }
+
+    .btn:hover {
+      background: transparent;
+      color: #171717;
+      transform: translateY(-2px)
+    }
+
+    .text-link {
+      font-size: 9px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      border-bottom: 1px solid #999;
+      padding: 0 0 7px
+    }
+
+    .hero-image {
+      min-height: 545px;
+      position: relative;
+      overflow: hidden;
+      background: #d7d4ce
+    }
+
+    .hero-image img {
+      object-position: 50% 43%;
+      transition: transform 1s cubic-bezier(.2, .7, .2, 1)
+    }
+
+    .hero-image:hover img {
+      transform: scale(1.025)
+    }
+
+    .image-note {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      color: white;
+      text-shadow: 0 1px 8px #222;
+      font-size: 9px;
+      letter-spacing: .18em;
+      text-transform: uppercase
+    }
+
+    .hero-index {
+      position: absolute;
+      right: 19px;
+      top: 18px;
+      color: white;
+      font-size: 9px;
+      letter-spacing: .14em
+    }
+
+    .marquee {
+      background: #191919;
+      color: white;
+      padding: 17px 0;
+      white-space: nowrap;
+      overflow: hidden
+    }
+
+    .marquee-inner {
+      display: flex;
+      justify-content: center;
+      gap: 36px;
+      font-family: var(--serif);
+      font-size: 17px;
+      letter-spacing: .03em
+    }
+
+    .marquee .star {
+      font-family: var(--sans);
+      font-size: 10px;
+      color: #aaa;
+      align-self: center
+    }
+
+    .section {
+      padding: 122px 0
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: .7fr 1.3fr;
+      gap: 8%;
+      align-items: start
+    }
+
+    .intro-label {
+      padding-top: 13px
+    }
+
+    .intro h2 {
+      max-width: 790px;
+      font-size: clamp(43px, 5.7vw, 76px);
+      line-height: 1.02;
+      margin: 0
+    }
+
+    .intro h2 span {
+      color: #a19e97
+    }
+
+    .intro-copy {
+      max-width: 490px;
+      margin: 28px 0 0 auto;
+      color: #6c6963;
+      font-size: 13px;
+      line-height: 1.9
+    }
+
+    .product {
+      background: #e9e8e4;
+      padding: 100px 0
+    }
+
+    .product-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      margin-bottom: 42px
+    }
+
+    .product-head h2,
+    .story h2,
+    .voices h2 {
+      font-size: clamp(43px, 5.5vw, 70px);
+      line-height: .98;
+      margin: 15px 0 0
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 20px
+    }
+
+    .product-main {
+      height: 570px;
+      position: relative;
+      overflow: hidden;
+      background: #d4d1ca
+    }
+
+    .product-main img {
+      object-position: center 36%;
+      transition: transform .8s
+    }
+
+    .product-main:hover img,
+    .product-detail-image:hover img {
+      transform: scale(1.03)
+    }
+
+    .product-main .image-note {
+      bottom: 24px
+    }
+
+    .product-side {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 20px
+    }
+
+    .product-detail-image {
+      position: relative;
+      overflow: hidden;
+      background: #d7d5d0;
+      min-height: 275px
+    }
+
+    .product-detail-image img {
+      transition: transform .8s
+    }
+
+    .product-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0 0
+    }
+
+    .product-info span:first-child {
+      font-family: var(--serif);
+      font-size: 23px
+    }
+
+    .product-info span:last-child {
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      color: #696760
+    }
+
+    .product-foot {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid #c9c7c0;
+      padding-top: 24px;
+      margin-top: 32px;
+      color: #625f59;
+      font-size: 11px;
+      letter-spacing: .04em
+    }
+
+    .story {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10%;
+      align-items: center
+    }
+
+    .story-image {
+      height: 585px;
+      overflow: hidden;
+      background: #cbc9c4
+    }
+
+    .story-image img {
+      object-position: center 42%;
+      transition: transform .8s
+    }
+
+    .story-image:hover img {
+      transform: scale(1.025)
+    }
+
+    .story-copy {
+      padding: 24px 7% 24px 0
+    }
+
+    .story-copy h2 {
+      margin: 20px 0 27px
+    }
+
+    .story-copy p {
+      max-width: 430px;
+      font-size: 13px;
+      line-height: 1.95;
+      color: #6c6963
+    }
+
+    .story-copy .text-link {
+      display: inline-block;
+      margin-top: 22px
+    }
+
+    .principles {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: 45px
+    }
+
+    .principle {
+      padding: 22px 12px 22px 0
+    }
+
+    .principle+.principle {
+      padding-left: 23px;
+      border-left: 1px solid var(--line)
+    }
+
+    .principle strong {
+      display: block;
+      font: 24px var(--serif);
+      margin-bottom: 7px
+    }
+
+    .principle span {
+      font-size: 9px;
+      color: #77746e;
+      letter-spacing: .12em;
+      text-transform: uppercase
+    }
+
+    .manifesto {
+      background: #191919;
+      color: #f3f2ee;
+      padding: 112px 0 118px;
+      text-align: center
+    }
+
+    .manifesto blockquote {
+      max-width: 1000px;
+      margin: 32px auto 25px;
+      font: clamp(39px, 6.3vw, 80px)/1.02 var(--serif);
+      letter-spacing: -.05em
+    }
+
+    .manifesto p {
+      font-size: 10px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: #b0aea7
+    }
+
+    .voices {
+      padding: 115px 0
+    }
+
+    .voices-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      margin-bottom: 54px
+    }
+
+    .quotes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line)
+    }
+
+    .quote {
+      padding: 27px 27px 30px 0;
+      min-height: 195px
+    }
+
+    .quote+.quote {
+      border-left: 1px solid var(--line);
+      padding-left: 27px
+    }
+
+    .quote p {
+      font: 22px/1.32 var(--serif);
+      letter-spacing: -.02em;
+      margin: 0 0 23px
+    }
+
+    .quote span {
+      font-size: 9px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: #77746e
+    }
+
+    .contact {
+      background: #e7e6e1;
+      padding: 95px 0
+    }
+
+    .contact-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px
+    }
+
+    .contact h2 {
+      font-size: clamp(46px, 6vw, 78px);
+      line-height: .95;
+      margin: 17px 0 0
+    }
+
+    .contact p {
+      font-size: 12px;
+      line-height: 1.8;
+      color: #6b6963;
+      max-width: 340px;
+      margin: 20px 0 0
+    }
+
+    .contact-actions {
+      display: flex;
+      align-items: center;
+      gap: 22px
+    }
+
+    .footer {
+      background: #191919;
+      color: #f2f1ed;
+      padding: 58px 0 28px
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-bottom: 52px
+    }
+
+    .footer-mark {
+      font: 40px var(--serif);
+      letter-spacing: .13em
+    }
+
+    .footer-note {
+      font-size: 10px;
+      line-height: 1.7;
+      color: #aaa8a1;
+      max-width: 210px;
+      margin-top: 13px
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 48px
+    }
+
+    .footer-links div {
+      display: grid;
+      gap: 13px
+    }
+
+    .footer-links a {
+      font-size: 9px;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      color: #cccac4
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #41403d;
+      padding-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      color: #929089;
+      font-size: 9px;
+      letter-spacing: .1em;
+      text-transform: uppercase
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .75s ease, transform .75s cubic-bezier(.2, .7, .2, 1)
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none
+    }
+
+    .fade-in {
+      animation: appear .8s ease both
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(12px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    :focus-visible {
+      outline: 2px solid #777;
+      outline-offset: 4px
+    }
+
+    @media(max-width:850px) {
+      .wrap {
+        width: min(100% - 52px, var(--wide))
+      }
+
+      .hero {
+        gap: 4%;
+        min-height: 550px
+      }
+
+      .hero-copy {
+        padding-left: 0
+      }
+
+      .hero-image {
+        min-height: 480px
+      }
+
+      .hero h1 {
+        font-size: clamp(62px, 10vw, 90px)
+      }
+
+      .section {
+        padding: 88px 0
+      }
+
+      .product {
+        padding: 80px 0
+      }
+
+      .product-main {
+        height: 490px
+      }
+
+      .product-detail-image {
+        min-height: 235px
+      }
+
+      .story {
+        gap: 7%
+      }
+
+      .story-image {
+        height: 490px
+      }
+
+      .contact-inner {
+        align-items: flex-start;
+        flex-direction: column
+      }
+
+      .contact-actions {
+        margin-top: 12px
+      }
+    }
+
+    @media(max-width:620px) {
+      .topline {
+        height: 30px;
+        font-size: 8px
+      }
+
+      .wrap {
+        width: calc(100% - 40px)
+      }
+
+      .nav {
+        height: 67px
+      }
+
+      .brand {
+        font-size: 27px
+      }
+
+      .nav-side {
+        gap: 10px
+      }
+
+      .nav-side .text-nav {
+        display: none
+      }
+
+      .menu-toggle {
+        display: block
+      }
+
+      .navlinks {
+        display: none;
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 66px;
+        padding: 22px 20px 28px;
+        background: var(--paper);
+        border-bottom: 1px solid var(--line);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px
+      }
+
+      .navlinks.open {
+        display: flex
+      }
+
+      .navlinks a {
+        font-size: 11px
+      }
+
+      .hero {
+        display: flex;
+        flex-direction: column;
+        padding-top: 0;
+        padding-bottom: 35px;
+        gap: 25px
+      }
+
+      .hero-copy {
+        padding: 53px 2px 0
+      }
+
+      .hero h1 {
+        font-size: clamp(72px, 18vw, 105px);
+        margin: 23px 0
+      }
+
+      .hero-desc {
+        font-size: 12px
+      }
+
+      .hero-image {
+        min-height: 430px;
+        height: 115vw;
+        max-height: 560px
+      }
+
+      .actions {
+        margin-top: 27px
+      }
+
+      .marquee-inner {
+        justify-content: flex-start;
+        padding-left: 20px;
+        font-size: 15px
+      }
+
+      .section {
+        padding: 75px 0
+      }
+
+      .intro {
+        grid-template-columns: 1fr;
+        gap: 25px
+      }
+
+      .intro h2 {
+        font-size: clamp(45px, 11vw, 67px)
+      }
+
+      .intro-copy {
+        margin: 20px 0 0 auto
+      }
+
+      .product {
+        padding: 75px 0
+      }
+
+      .product-head {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 20px
+      }
+
+      .product-grid {
+        grid-template-columns: 1fr;
+        gap: 18px
+      }
+
+      .product-main {
+        height: 120vw;
+        max-height: 540px
+      }
+
+      .product-side {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: none;
+        gap: 12px
+      }
+
+      .product-detail-image {
+        min-height: 0;
+        height: 58vw
+      }
+
+      .product-info {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 5px;
+        padding-top: 12px
+      }
+
+      .product-info span:first-child {
+        font-size: 19px
+      }
+
+      .product-info span:last-child {
+        font-size: 8px
+      }
+
+      .product-foot {
+        gap: 20px;
+        font-size: 9px;
+        line-height: 1.7
+      }
+
+      .story {
+        grid-template-columns: 1fr;
+        gap: 32px
+      }
+
+      .story-image {
+        height: 112vw;
+        max-height: 520px
+      }
+
+      .story-copy {
+        padding: 0
+      }
+
+      .story h2 {
+        font-size: 57px
+      }
+
+      .principles {
+        margin-top: 32px
+      }
+
+      .principle {
+        padding-right: 6px
+      }
+
+      .principle+.principle {
+        padding-left: 12px
+      }
+
+      .principle strong {
+        font-size: 20px
+      }
+
+      .principle span {
+        font-size: 8px;
+        letter-spacing: .08em
+      }
+
+      .manifesto {
+        padding: 82px 0
+      }
+
+      .manifesto blockquote {
+        font-size: clamp(40px, 10.5vw, 62px)
+      }
+
+      .voices {
+        padding: 80px 0
+      }
+
+      .voices-head {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+        margin-bottom: 32px
+      }
+
+      .voices h2 {
+        font-size: 54px
+      }
+
+      .quotes {
+        grid-template-columns: 1fr
+      }
+
+      .quote {
+        min-height: auto;
+        padding: 23px 0
+      }
+
+      .quote+.quote {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+        padding-left: 0
+      }
+
+      .quote p {
+        font-size: 21px
+      }
+
+      .contact {
+        padding: 75px 0
+      }
+
+      .contact h2 {
+        font-size: 61px
+      }
+
+      .contact-actions {
+        align-items: flex-start;
+        flex-direction: column
+      }
+
+      .footer-top {
+        flex-direction: column;
+        gap: 38px
+      }
+
+      .footer-links {
+        gap: 40px
+      }
+
+      .footer-bottom {
+        gap: 15px;
+        flex-wrap: wrap
+      }
+
+      .footer-bottom span:last-child {
+        width: 100%
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topline">Designed in Kinniyans &nbsp;·&nbsp; Made for the everyday</div>
+  <header class="wrap nav">
+    <a class="brand" href="#home" aria-label="KANJI home">KANJI</a>
+    <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+      <a href="#collection">Collection</a><a href="#story">Our story</a><a href="#material">The material</a><a
+        href="#contact">Contact</a>
+    </nav>
+    <div class="nav-side"><a class="text-nav" href="#collection">Discover the tee&nbsp; ↗</a><button class="menu-toggle"
+        aria-label="Open menu" aria-expanded="false" aria-controls="navlinks"><span class="eyebrow">Menu</span></button>
+    </div>
+  </header>
+  <main id="home">
+    <section class="wrap hero">
+      <div class="hero-copy fade-in"><span class="eyebrow">A new uniform for the everyday</span>
+        <h1>Less,<br><em>but better.</em></h1>
+        <p class="hero-desc">A considered essential in black and white. Made with a new material perspective, for a
+          simpler way to wear.</p>
+        <div class="actions"><a class="btn" href="#collection">Discover KANJI <span>↗</span></a><a class="text-link"
+            href="#story">Our point of view</a></div>
+      </div>
+      <div class="hero-image fade-in"><img
+          src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1300&q=88"
+          alt="Sculptural white cotton T-shirt in soft natural light"><span class="image-note">The essential,
+          reimagined</span><span class="hero-index">01 — 03</span></div>
+    </section>
+    <div class="marquee" aria-label="Considered design, made with intention">
+      <div class="marquee-inner"><span>Considered design</span><span class="star">✳</span><span>Made with
+          intention</span><span class="star">✳</span><span>Only what matters</span><span class="star">✳</span></div>
+    </div>
+    <section class="wrap section intro reveal" id="material">
+      <div class="intro-label"><span class="eyebrow">01 &nbsp; / &nbsp; A different point of view</span></div>
+      <div>
+        <h2 class="serif">An everyday icon.<br><span>Seen differently.</span></h2>
+        <p class="intro-copy">KANJI begins with a familiar form and asks a new question: what if getting dressed could
+          feel a little more considered? A pared-back silhouette, a focused palette, and a material story rooted in
+          Kinniyans.</p>
+      </div>
+    </section>
+    <section class="product" id="collection">
+      <div class="wrap">
+        <div class="product-head reveal">
+          <div><span class="eyebrow">02 &nbsp; / &nbsp; The first edition</span>
+            <h2 class="serif">The KANJI tee.</h2>
+          </div><a class="text-link" href="#contact">Ask about the collection&nbsp; ↗</a>
+        </div>
+        <div class="product-grid reveal">
+          <div>
+            <div class="product-main"><img
+                src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1200&q=88"
+                alt="Minimal black and white T-shirts arranged as a wardrobe study"><span class="image-note">Two tones.
+                One point of view.</span></div>
+            <div class="product-info"><span>01 — The Essential</span><span>Black / White</span></div>
+          </div>
+          <div class="product-side">
+            <div>
+              <div class="product-detail-image"><img
+                  src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=900&q=88"
+                  alt="Close detail of a clean white T-shirt silhouette"></div>
+              <div class="product-info"><span>White</span><span>Quiet by design</span></div>
+            </div>
+            <div>
+              <div class="product-detail-image"><img
+                  src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=88&sat=-100"
+                  alt="Black and white T-shirt fabric with a soft, natural texture"></div>
+              <div class="product-info"><span>Black</span><span>Made to repeat</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="product-foot"><span>50% cotton · 50% new material from Mars*</span><span>*Composition as described
+            by KANJI</span></div>
+      </div>
+    </section>
+    <section class="wrap section story reveal" id="story">
+      <div class="story-image"><img
+          src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1100&q=88"
+          alt="A modern wardrobe of understated black and white essentials"></div>
+      <div class="story-copy"><span class="eyebrow">03 &nbsp; / &nbsp; The KANJI idea</span>
+        <h2 class="serif">Wear what<br>matters.</h2>
+        <p>Born in Kinniyans, KANJI is a study in essentials: fewer decisions, a clearer point of view, and clothes
+          designed around the rhythm of real life.</p>
+        <p>Our first release is intentionally focused—just the T-shirt, in black and white. A familiar piece, approached
+          with a curiosity for what comes next.</p>
+        <div class="principles">
+          <div class="principle"><strong>01</strong><span>Form, refined</span></div>
+          <div class="principle"><strong>02</strong><span>Two considered tones</span></div>
+          <div class="principle"><strong>03</strong><span>Made in Kinniyans</span></div>
+        </div><a class="text-link" href="#contact">Get to know KANJI&nbsp; ↗</a>
+      </div>
+    </section>
+    <section class="manifesto">
+      <div class="wrap reveal"><span class="eyebrow">A note on care</span>
+        <blockquote>“Wear it. Air it.<br>Keep moving.”</blockquote>
+        <p>KANJI describes the fabric as dirt resistant and designed to avoid routine washing. Air to refresh; dry as
+          needed.</p>
+      </div>
+    </section>
+    <section class="wrap voices reveal">
+      <div class="voices-head">
+        <div><span class="eyebrow">04 &nbsp; / &nbsp; The KANJI point of view</span>
+          <h2 class="serif">Less, by design.</h2>
+        </div><span class="eyebrow">A few things we believe</span>
+      </div>
+      <div class="quotes">
+        <article class="quote">
+          <p>A great essential earns its place through the way it feels to wear.</p><span>01 &nbsp;·&nbsp; Start with
+            the everyday</span>
+        </article>
+        <article class="quote">
+          <p>Black and white leave room for everything else.</p><span>02 &nbsp;·&nbsp; Keep the palette clear</span>
+        </article>
+        <article class="quote">
+          <p>The best design makes getting dressed feel effortless.</p><span>03 &nbsp;·&nbsp; Make space for
+            living</span>
+        </article>
+      </div>
+    </section>
+    <section class="contact" id="contact">
+      <div class="wrap contact-inner reveal">
+        <div><span class="eyebrow">The first edition</span>
+          <h2 class="serif">Make room<br>for less.</h2>
+          <p>Discover the KANJI tee and be among the first to hear what comes next.</p>
+        </div>
+        <div class="contact-actions"><a class="btn" href="mailto:hello@kanji.com?subject=The%20KANJI%20Tee">Enquire
+            about KANJI <span>↗</span></a><a class="text-link" href="mailto:hello@kanji.com">hello@kanji.com</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div><a class="footer-mark" href="#home">KANJI</a>
+          <p class="footer-note">A new uniform for the everyday.<br>Designed in Kinniyans.</p>
+        </div>
+        <div class="footer-links">
+          <div><a href="#collection">Collection</a><a href="#material">Material</a><a href="#story">Our story</a></div>
+          <div><a href="#contact">Contact</a><a href="#contact">Instagram ↗</a></div>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 KANJI</span><span>Considered in every detail</span><span>Made in
+          Kinniyans</span></div>
+    </div>
+  </footer>
+  <script>
+    const menu = document.querySelector('.menu-toggle'), nav = document.querySelector('.navlinks');
+    menu.addEventListener('click', () => { const open = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', String(open)); menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu') });
+    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { nav.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); menu.setAttribute('aria-label', 'Open menu') }));
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target) } }), { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+
+</html>
